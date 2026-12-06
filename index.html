@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher from God</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, warm, welcoming — morning light, an open door, a friendly preacher.
+   IDEA: sunrise over a hill with a cross; light breaking through, like Sunday morning.
+   PICTURE: full-width sunrise hero, then a photo slideshow of light, fields, Bible and sky.
+   COLOUR and TYPE: white and sky blue, sunrise gold, one small touch of red; Century Schoolbook headings, Nunito Sans text.
+   LAYOUT: white header, big photo hero, scrolling news band, split mission, book feature, slideshow, about, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101820);--alt:light-dark(#f2f7fc,#16222e);--ink:light-dark(#1b2733,#eef3f8);--soft:light-dark(#4f5f6e,#b7c4d1);--sky:light-dark(#2f7fc1,#6fb3ea);--gold:light-dark(#f2a93b,#f5b553);--red:light-dark(#a3202a,#e0555e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Century Schoolbook","TeX Gyre Schola","C059",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .45em}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:999px;background:var(--gold);color:#1b2733;font-weight:700;text-decoration:none;font-size:17px;border:0;cursor:pointer}
+.pill:hover,.pill:focus-visible{filter:brightness(1.07);outline:3px solid var(--sky);outline-offset:3px}
+.note{font-size:14px;color:var(--soft);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--soft) 18%,transparent)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-family:"Century Schoolbook","TeX Gyre Schola",Georgia,serif;font-size:24px;font-weight:700;text-decoration:none}
+.logo span{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:16px}
+nav a:hover,nav a:focus-visible{background:var(--alt);outline:none}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Teacher <span>from</span> God</a>
+    <nav aria-label="Main"><a href="#the-blood">The Blood</a><a href="#photos">Photos</a><a href="#coming">Coming Soon</a><a href="#about">About</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:center;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .text{position:relative;padding:clamp(40px,7vw,96px) max(6vw,20px);max-width:760px;color:#fff;text-shadow:0 2px 24px rgba(20,40,70,.45)}
+.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.hero p{font-size:clamp(18px,2vw,22px);margin:0 0 28px;max-width:32em}
+</style>
+<section class="hero" id="top">
+  <svg class="scene" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86c6"/><stop offset=".45" stop-color="#8fc3e8"/><stop offset=".72" stop-color="#ffd9a0"/><stop offset=".9" stop-color="#ffb563"/></linearGradient>
+      <radialGradient id="sun" cx="1120" cy="560" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe9"/><stop offset=".12" stop-color="#fff0c4"/><stop offset=".4" stop-color="#ffd58a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8f5a"/><stop offset="1" stop-color="#3e5c3a"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7048"/><stop offset="1" stop-color="#2b4430"/></linearGradient>
+    </defs>
+    <rect width="1600" height="800" fill="url(#sky)"/>
+    <g fill="#fff7dc" opacity=".22">
+      <path d="M1120 560 L700 0 L780 0Z"/><path d="M1120 560 L900 0 L960 0Z"/><path d="M1120 560 L1080 0 L1140 0Z"/><path d="M1120 560 L1260 0 L1330 0Z"/><path d="M1120 560 L1460 0 L1540 0Z"/><path d="M1120 560 L1600 120 L1600 200Z"/>
+    </g>
+    <circle cx="1120" cy="560" r="420" fill="url(#sun)"/>
+    <circle cx="1120" cy="560" r="58" fill="#fffdf2"/>
+    <g fill="#fff" opacity=".85"><ellipse cx="300" cy="170" rx="130" ry="26"/><ellipse cx="380" cy="150" rx="90" ry="30"/><ellipse cx="760" cy="250" rx="110" ry="20"/><ellipse cx="1400" cy="200" rx="120" ry="22"/></g>
+    <path d="M0 640 Q300 560 620 610 T1240 590 T1600 600 V800 H0Z" fill="url(#h1)"/>
+    <g transform="translate(1110 452)" fill="#2a3a2a"><rect x="-7" y="0" width="14" height="140"/><rect x="-44" y="32" width="88" height="13"/></g>
+    <path d="M0 700 Q380 640 760 690 T1600 680 V800 H0Z" fill="url(#h2)"/>
+  </svg>
+  <div class="text">
+    <h1>Teacher from God</h1>
+    <p>Teaching the full gospel, preached plain, from Brother Paul. Jesus the Savior, the Sanctifier, and the Baptizer with the Holy Ghost.</p>
+    <a class="pill" href="#the-blood">Start with the new book</a>
+  </div>
+</section>
+
+<style>
+.marquee{background:var(--sky);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-family:"Century Schoolbook",Georgia,serif;font-size:clamp(18px,2.2vw,24px)}
+.marquee div{display:inline-block;animation:roll 40s linear infinite}
+.marquee span{padding:0 40px}
+.marquee span::before{content:"✦";color:var(--gold);margin-right:40px}
+.marquee:hover div{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="marquee" aria-label="News">
+  <div>
+    <span>The Blood: Emmanuel's Veins, now in readers' hands</span><span>Read along in Brother Paul's own voice</span><span>Coming soon: the Brother Paul Podcast</span><span>Coming soon: Coffee House Gospel</span>
+    <span aria-hidden="true">The Blood: Emmanuel's Veins, now in readers' hands</span><span aria-hidden="true">Read along in Brother Paul's own voice</span><span aria-hidden="true">Coming soon: the Brother Paul Podcast</span><span aria-hidden="true">Coming soon: Coffee House Gospel</span>
+  </div>
+</div>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split h2{font-size:clamp(32px,4.4vw,52px)}
+.split .lead{font-size:19px;color:var(--soft)}
+.split svg{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 18px 40px rgba(30,60,100,.16)}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band" id="mission">
+  <div class="wrap split">
+    <div>
+      <h2>Our mission</h2>
+      <p class="lead">To open the Word plainly, so anyone can understand it and live it: saved by the blood, kept by His grace, made holy, and filled with the Holy Ghost.</p>
+      <p>Everything here comes from Brother Paul's own preaching and teaching: books, audio, and read-along videos you can watch on your TV or your phone.</p>
+    </div>
+    <svg viewBox="0 0 600 420" role="img" aria-label="An open Bible lit by morning light">
+      <defs><linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4da"/><stop offset="1" stop-color="#bfdcf3"/></linearGradient>
+      <radialGradient id="ml" cx=".7" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <rect width="600" height="420" fill="url(#mb)"/><rect width="600" height="420" fill="url(#ml)"/>
+      <ellipse cx="300" cy="350" rx="230" ry="22" fill="#1b2733" opacity=".12"/>
+      <path d="M90 120 Q190 96 298 128 L298 340 Q190 312 90 334Z" fill="#5a2a1c"/><path d="M510 120 Q410 96 302 128 L302 340 Q410 312 510 334Z" fill="#5a2a1c"/>
+      <path d="M100 114 Q195 88 298 120 L298 330 Q195 304 100 324Z" fill="#fffaf0"/><path d="M500 114 Q405 88 302 120 L302 330 Q405 304 500 324Z" fill="#fffaf0"/>
+      <g stroke="#7b8794" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M125 150 Q200 132 275 150"/><path d="M125 172 Q200 154 275 172"/><path d="M125 194 Q200 176 275 194"/><path d="M125 216 Q200 198 250 212"/><path d="M125 246 Q200 228 275 246"/><path d="M125 268 Q200 250 275 268"/><path d="M325 150 Q400 132 475 150"/><path d="M325 172 Q400 154 475 172"/><path d="M325 194 Q400 176 475 194"/><path d="M325 224 Q400 206 475 224"/><path d="M325 246 Q400 228 475 246"/><path d="M325 268 Q400 250 440 262"/></g>
+      <path d="M296 120 L304 120 L306 380 L300 370 L294 380Z" fill="#a3202a"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+#the-blood{background:var(--alt)}
+.book{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cover{aspect-ratio:7/10;border-radius:6px 12px 12px 6px;background:linear-gradient(165deg,#9e1e27,#5c0d14);color:#fff3dc;padding:16% 10%;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:inset 10px 0 14px rgba(0,0,0,.3),0 22px 44px rgba(40,20,20,.28);font-family:"Century Schoolbook",Georgia,serif}
+.cover b{font-size:clamp(22px,2.6vw,30px);line-height:1.12}
+.cover i{display:block;font-size:15px;margin-top:12px}
+.book h2{font-size:clamp(32px,4.4vw,50px)}
+.book .sub{font-family:"Century Schoolbook",Georgia,serif;font-style:italic;font-size:21px;color:var(--soft);margin:-.2em 0 .9em}
+.watch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0 10px}
+.wbtn{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 20px;border-radius:16px;background:var(--bg);text-decoration:none;font-weight:700;font-size:19px;box-shadow:0 2px 0 color-mix(in srgb,var(--soft) 25%,transparent),0 10px 24px rgba(30,60,100,.08);border:2px solid transparent}
+.wbtn small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.wbtn svg{flex:none;color:var(--sky)}
+.wbtn:hover,.wbtn:focus-visible{border-color:var(--sky);outline:none}
+.tv{margin-top:22px;padding:18px 22px;border-radius:14px;background:var(--bg);border-left:5px solid var(--gold)}
+.tv h3{font-size:20px}.tv p{margin:.35em 0}
+@media(max-width:720px){.book{grid-template-columns:1fr}.cover{max-width:240px;margin:0 auto}}
+</style>
+<section class="band" id="the-blood">
+  <div class="wrap book">
+    <div class="cover" aria-hidden="true"><div><b>THE BLOOD:<br>EMMANUEL'S VEINS</b><i>Saved, Sanctified, and Filled with the Holy Ghost</i></div><div>Paul Lunt<i style="margin-top:2px">(Brother Paul)</i></div></div>
+    <div>
+      <h2>The Blood: Emmanuel's Veins</h2>
+      <p class="sub">Saved, Sanctified, and Filled with the Holy Ghost</p>
+      <p>A book drawn from Brother Paul's own sermons: what it means to be saved, kept, made holy, and baptized in the Holy Ghost. Right now it's a reader's copy, shared with family and friends for their honest thoughts before it's finished.</p>
+      <p>Listen in Brother Paul's voice and read along. Each word lights up as it's spoken, and the pages turn on their own.</p>
+      <div class="watch">
+        <a class="wbtn" href="#" data-link="tv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Watch on TV<small>Two pages, like an open book</small></span></a>
+        <a class="wbtn" href="#" data-link="phone"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Watch on Phone<small>One page at a time, bigger print</small></span></a>
+      </div>
+      <p class="note">The video links will be added once the read-along videos are posted to YouTube.</p>
+      <div class="tv"><h3>Watching on a TV is easiest</h3><p>Most smart TVs have the YouTube app built in. Open YouTube on the TV, find the Teacher from God channel, and choose the book. No phone or casting needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#photos h2{font-size:clamp(30px,4vw,46px);text-align:center}
+#photos .intro{text-align:center;color:var(--soft);margin:0 auto 26px;max-width:36em}
+.show{position:relative;max-width:1180px;margin:0 auto}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:20px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:16/8}
+.slide svg{width:100%;height:100%;display:block}
+.slide p{position:absolute;left:24px;bottom:18px;margin:0;color:#fff;font-family:"Century Schoolbook",Georgia,serif;font-size:clamp(18px,2.4vw,28px);text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1b2733;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.arrow:focus-visible{outline:3px solid var(--gold)}
+.prev{left:14px}.next{right:14px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:color-mix(in srgb,var(--soft) 40%,transparent);cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--sky)}
+@media(max-width:600px){.slide{aspect-ratio:4/3}.arrow{width:44px;height:44px}}
+</style>
+<section class="band" id="photos">
+  <h2>Moments of faith</h2>
+  <p class="intro">A slideshow for photos from the ministry. These drawings hold the places until your own pictures go in.</p>
+  <div class="show">
+    <div class="track" id="track" tabindex="0" aria-label="Photo slideshow">
+      <div class="slide"><svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#f08a4b"/></linearGradient></defs><rect width="1600" height="800" fill="url(#s1)"/><circle cx="800" cy="520" r="120" fill="#fff4d6"/><path d="M0 560 H1600 V800 H0Z" fill="#2f6f99"/><g stroke="#fff4d6" stroke-width="6" opacity=".7"><path d="M640 600 H960"/><path d="M690 640 H910"/><path d="M740 680 H860"/></g></svg><p>Morning on the water</p></div>
+      <div class="slide"><svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset="1" stop-color="#e8f5ff"/></linearGradient></defs><rect width="1600" height="800" fill="url(#s2)"/><path d="M0 470 Q400 420 800 460 T1600 440 V800 H0Z" fill="#e0b04a"/><g stroke="#b98424" stroke-width="5" opacity=".6"><path d="M100 800 L180 520"/><path d="M300 800 L360 520"/><path d="M520 800 L560 520"/><path d="M740 800 L760 520"/><path d="M960 800 L950 520"/><path d="M1180 800 L1140 520"/><path d="M1400 800 L1330 520"/></g></svg><p>Fields white unto harvest</p></div>
+      <div class="slide"><svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6ea8"/><stop offset="1" stop-color="#a9d4f2"/></linearGradient></defs><rect width="1600" height="800" fill="url(#s3)"/><g fill="#fff" opacity=".9"><ellipse cx="300" cy="620" rx="260" ry="60"/><ellipse cx="1300" cy="660" rx="300" ry="70"/></g><path d="M800 300 q-150 -70 -320 -20 q120 10 190 60 q-40 10 -60 40 q90 -20 150 10 l40 -10 l40 10 q60 -30 150 -10 q-20 -30 -60 -40 q70 -50 190 -60 q-170 -50 -320 20Z" fill="#1b2733"/></svg><p>They shall mount up with wings as eagles</p></div>
+      <div class="slide"><svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="s4" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#fff5dc"/><stop offset="1" stop-color="#d99b52"/></radialGradient></defs><rect width="1600" height="800" fill="url(#s4)"/><g fill="#7a4a24"><rect x="560" y="430" width="480" height="40" rx="8"/><rect x="600" y="470" width="20" height="230"/><rect x="980" y="470" width="20" height="230"/></g><rect x="740" y="330" width="120" height="100" rx="6" fill="#5a2a1c"/><path d="M800 120 v170 M740 170 h120" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".9"/></svg><p>Come to the altar</p></div>
+    </div>
+    <button class="arrow prev" id="prev" aria-label="Previous photo">‹</button>
+    <button class="arrow next" id="next" aria-label="Next photo">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<style>
+#coming{background:var(--alt)}
+#coming h2{font-size:clamp(30px,4vw,46px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:10px}
+.card{background:var(--bg);border-radius:18px;padding:28px;box-shadow:0 10px 26px rgba(30,60,100,.08)}
+.card h3{font-size:25px}
+.card .tag{color:var(--sky);font-weight:700;font-size:14px}
+.sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+.yt{background:#c4302b;color:#fff}
+</style>
+<section class="band" id="coming">
+  <div class="wrap">
+    <h2>Coming soon</h2>
+    <div class="cards">
+      <div class="card"><div class="tag">Audio</div><h3>The Brother Paul Podcast</h3><p>Brother Paul's own program: Scripture, stories, and straight talk, with Sister Brenda stepping in at the turns.</p></div>
+      <div class="card"><div class="tag">Audio drama series</div><h3>Coffee House Gospel</h3><p>A living-room Bible study, each session anchored to an old hymn, walking through Jesus the Savior, Healer, Baptizer, and Soon-Coming King.</p></div>
+    </div>
+    <div class="sub"><a class="pill yt" href="#" data-link="channel">Subscribe on YouTube</a><span class="note">Channel link to be added.</span></div>
+  </div>
+</section>
+
+<style>
+#about .split blockquote{margin:0;padding:26px 30px;border-radius:18px;background:linear-gradient(135deg,#fff3d6,#dceefc);color:#1b2733;font-family:"Century Schoolbook",Georgia,serif;font-size:clamp(20px,2.4vw,26px);font-style:italic}
+#about cite{display:block;font-style:normal;font-size:16px;margin-top:10px;font-family:"Nunito Sans",sans-serif;color:#4f5f6e}
+</style>
+<section class="band" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>About Brother Paul</h2>
+      <p>Paul Lunt, known as Brother Paul, is a former pastor, radio minister, and musician. He holds no titles. He'd rather let the Word and its fruit speak for him.</p>
+      <p>This site is where his teaching lives: books, audio, and read-along videos, kept together for anyone who wants them, and especially for his family, so his children, grandchildren, and great-grandchildren can know what he believed and why.</p>
+    </div>
+    <blockquote>"Ye are our epistle written in our hearts, known and read of all men."<cite>2 Corinthians, chapter three</cite></blockquote>
+  </div>
+</section>
+
+<style>
+footer{background:#1b2733;color:#dbe6f0;text-align:center;padding:40px 16px}
+footer .bless{font-family:"Century Schoolbook",Georgia,serif;font-size:22px;font-style:italic;color:#fff;margin:0 0 6px}
+footer p{margin:.3em 0;font-size:15px}
+</style>
+<footer>
+  <p class="bless">God bless you in Jesus' name.</p>
+  <p>teacherfromgod.com · © 2026 Paul Lunt</p>
+</footer>
+
+<script>
+{
+  const track=document.getElementById('track'), slides=[...track.children], dots=document.getElementById('dots');
+  dots.innerHTML=slides.map((_,i)=>`<button aria-label="Photo ${i+1}"></button>`).join('');
+  const db=[...dots.children];
+  const cur=()=>Math.round(track.scrollLeft/track.clientWidth);
+  const go=i=>{const n=(i+slides.length)%slides.length;track.scrollTo({left:n*track.clientWidth});};
+  const mark=()=>{const c=cur();db.forEach((b,i)=>b.setAttribute('aria-current',i===c));};
+  document.getElementById('prev').addEventListener('click',()=>go(cur()-1));
+  document.getElementById('next').addEventListener('click',()=>go(cur()+1));
+  db.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+  track.addEventListener('scroll',()=>requestAnimationFrame(mark));
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1);});
+  mark();
+  let timer=setInterval(()=>go(cur()+1),6000);
+  track.parentElement.addEventListener('mouseenter',()=>clearInterval(timer));
+  track.parentElement.addEventListener('mouseleave',()=>{timer=setInterval(()=>go(cur()+1),6000);});
+  for(const a of document.querySelectorAll('[data-link]'))a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();});
+}
+</script>
+</body>
+</html>
