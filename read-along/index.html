@@ -242,8 +242,20 @@ function markCurrent(force){
 }
 function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0') }
 let seeking=false;
+// Phones report the playing position in coarse steps; fill in between them so the highlight stays tight.
+const LEAD = (window.matchMedia && matchMedia('(pointer:coarse)').matches) ? 0.15 : 0.03;
+let lastRep=-1, lastAt=0, est=0;
+audio.addEventListener('seeking',()=>{ lastRep=-1; est=0 });
+function clock(){
+  const r=audio.currentTime, now=performance.now();
+  if(audio.paused||audio.seeking){ lastRep=r; lastAt=now; est=r; return r }
+  if(r!==lastRep){ lastRep=r; lastAt=now }
+  const guess=r+Math.min(0.5,(now-lastAt)/1000*(audio.playbackRate||1));
+  est=Math.max(Math.min(est, r+0.5), guess);
+  return est;
+}
 function tick(){
-  const t=audio.currentTime;
+  const t=clock()+(audio.paused?0:LEAD);
   const {i,k}=findWord(t);
   // page to show: page of current word, or of the last word spoken
   let pw = i>=0? i : (k>=0? timed[k] : -1);
@@ -252,7 +264,7 @@ function tick(){
     if(v!==view && !turning) turnTo(v);
   }
   if(i!==cur){ cur=i; if(!turning) markCurrent() }
-  if(!seeking && audio.duration){ $('prog').value=Math.round(1000*t/audio.duration); $('time').textContent=fmt(t)+' / '+fmt(audio.duration) }
+  if(!seeking && audio.duration){ const a=audio.currentTime; $('prog').value=Math.round(1000*a/audio.duration); $('time').textContent=fmt(a)+' / '+fmt(audio.duration) }
   requestAnimationFrame(tick);
 }
 // ---------- controls ----------
