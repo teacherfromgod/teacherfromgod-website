@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Read Along — The Blood: Emmanuel's Veins — Brother Paul</title>
+<meta name="description" content="Read along with Brother Paul as he reads The Blood: Emmanuel's Veins, word by word.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Schola";src:url("../fonts/schola-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Schola";src:url("../fonts/schola-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Schola";src:url("../fonts/schola-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{
+  --wood:#2a1c12; --paper:#fbf5e2; --ink:#0c0805; --hl:rgba(120,178,255,.42);
+  --bar:#1c130c; --barText:#f3e9d2; --gold:#e0b45a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--wood);color:var(--barText);
+  font-family:"Schola","Century Schoolbook","New Century Schoolbook",Georgia,serif;overflow:hidden;
+  -webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;font-size:15px;
+  background:linear-gradient(#1a110a,#21160e);border-bottom:1px solid #3b2a1c;z-index:5}
+header a{color:var(--gold);text-decoration:none;white-space:nowrap}
+header .t{opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:italic}
+#stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;perspective:2400px;min-height:0}
+#book{position:relative;display:flex;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
+.page{position:relative;background:var(--paper);color:var(--ink);overflow:hidden}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .25  0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");
+  box-shadow:inset 0 0 70px rgba(140,105,50,.16)}
+.page.left::before,.page.right::before{content:"";position:absolute;top:0;bottom:0;width:11%;pointer-events:none;z-index:1}
+.page.left::before{right:0;background:linear-gradient(to left,rgba(90,68,38,.30),rgba(90,68,38,0))}
+.page.right::before{left:0;background:linear-gradient(to right,rgba(90,68,38,.30),rgba(90,68,38,0))}
+.page.single::before{content:"";position:absolute;top:0;bottom:0;left:0;width:4%;z-index:1;pointer-events:none;
+  background:linear-gradient(to right,rgba(90,68,38,.18),rgba(90,68,38,0))}
+.inner{position:absolute;inset:0}
+.text{position:absolute;overflow:hidden}
+.text p{margin:0 0 .45em 0;text-indent:1.3em;line-height:1.62;text-align:left;hyphens:none}
+.text p.cont{text-indent:0}
+.text h1{font-weight:700;text-align:center;font-size:1.15em;line-height:1.3;margin:.2em 0 1em;letter-spacing:.01em}
+.text h2{font-weight:700;font-size:1.02em;margin:.9em 0 .35em;line-height:1.35}
+.text p.from{font-style:italic;text-indent:0}
+.text p.hymn{font-style:italic;text-indent:0;text-align:center;margin:0}
+.text p.attr{font-style:italic;text-indent:0;text-align:center;margin:1em 0}
+.text p.sig{text-align:right;text-indent:0}
+.text .spacer{height:22%}
+.title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.1em}
+.title .big{font-weight:700;font-size:1.8em;line-height:1.15}
+.title .sub{font-style:italic;font-size:1.1em}
+.title .name{font-weight:700;font-size:1.3em;margin-top:1.6em}
+.title .gap{height:1.1em}
+.w{border-radius:.18em;padding:0 .06em;margin:0 -.06em;transition:background-color .08s;cursor:pointer}
+.w.hl{background:var(--hl);box-shadow:0 0 0 .08em var(--hl)}
+/* page turn */
+.card{position:absolute;top:0;transform-style:preserve-3d;z-index:4;transition:transform .9s cubic-bezier(.45,.05,.35,1)}
+.card .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card .back{transform:rotateY(180deg)}
+.card .shade{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(to right,rgba(0,0,0,0),rgba(0,0,0,.18));opacity:0;transition:opacity .9s}
+/* controls */
+#bar{display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(#21160e,#160e08);border-top:1px solid #3b2a1c;z-index:5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bar button{background:none;border:1px solid #5a4430;color:var(--barText);border-radius:999px;height:40px;min-width:40px;padding:0 12px;
+  font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+#bar button:hover{border-color:var(--gold)}
+#play{width:52px;height:52px!important;background:var(--gold)!important;color:#1b120a!important;border:none!important;font-size:22px!important}
+#prog{flex:1;min-width:60px;accent-color:#7fb2ff}
+#time{font-size:13px;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sm-hide{}
+@media (max-width:560px){.sm-hide{display:none!important}#bar{gap:7px;padding-left:8px;padding-right:8px}#bar button{padding:0 9px}}
+#start{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(20,12,6,.55)}
+#start button{font-family:inherit;font-size:22px;padding:18px 30px;border-radius:14px;border:none;background:var(--gold);color:#1b120a;cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#start small{display:block;font-size:14px;margin-top:6px;opacity:.75}
+body.short header{display:none}
+body.short #bar{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+body.short #bar button{height:34px}
+body.short #play{width:40px;height:40px!important}
+#measure{position:absolute;left:-99999px;top:0;visibility:hidden}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <a href="/">&larr; teacherfromgod.com</a>
+    <span class="t" id="chapTitle">The Blood: Emmanuel's Veins</span>
+  </header>
+  <div id="stage">
+    <div id="book"></div>
+    <div id="start"><button id="startBtn">&#9654;&nbsp; Read along with Brother Paul<small>Tap any word to jump there</small></button></div>
+  </div>
+  <div id="bar">
+    <button id="play" aria-label="Play or pause">&#9654;</button>
+    <button id="back" aria-label="Back 10 seconds">&#8634; 10</button>
+    <button id="fwd" class="sm-hide" aria-label="Forward 10 seconds">10 &#8635;</button>
+    <input id="prog" type="range" min="0" max="1000" value="0" aria-label="Position">
+    <span id="time">0:00</span>
+    <button id="smaller" aria-label="Smaller text">A&minus;</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
+    <button id="full" class="sm-hide" aria-label="Full screen">&#x26F6;</button>
+  </div>
+</div>
+<div id="measure"></div>
+<audio id="audio" preload="auto"></audio>
+<script>
+(function(){
+const DATA_URL = 'data/01.json';
+const $ = id => document.getElementById(id);
+const audio=$('audio'), book=$('book'), stage=$('stage'), measure=$('measure');
+let short=false, data, words=[], timed=[], pages=[], wordPage=[], spread=false, view=0, scale=1, cur=-1, turning=false, pageW=0, pageH=0;
+try{ scale=parseFloat(localStorage.getItem('ra_scale'))||1 }catch(e){}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+// ---------- layout ----------
+function sizeBook(){
+  const W=stage.clientWidth, H=stage.clientHeight;
+  short = window.innerHeight < 520;
+  document.body.classList.toggle('short', short);
+  spread = W/H > 1.15 && !short;
+  const pad = Math.min(W,H) < 600 ? 8 : 24;
+  const aw=W-pad*2, ah=H-pad*2;
+  if(spread){
+    const ratio=0.80; // page w/h
+    pageH=Math.min(ah, aw/2/ratio); pageW=pageH*ratio;
+  }else{
+    const ratio=Math.min(Math.max(aw/ah,0.52), short?2.6:0.78);
+    pageH=Math.min(ah, aw/ratio); pageW=pageH*ratio;
+  }
+  pageW=Math.floor(pageW); pageH=Math.floor(pageH);
+}
+function fontPx(){ return (spread? pageH/27 : Math.min(pageH/(pageW>pageH?15:31), pageW/19))*scale }
+function boxStyle(){
+  const mx=pageW*0.10, mt=pageH*0.075, mb=pageH*0.07;
+  return {left:mx, top:mt, width:pageW-2*mx, height:pageH-mt-mb};
+}
+function wordHTML(i){ const w=words[i]; return '<span class="w" data-i="'+i+'">'+esc(w.t)+'</span>' }
+function paginate(){
+  const b=boxStyle(), fs=fontPx();
+  measure.innerHTML='';
+  const box=document.createElement('div'); box.className='text';
+  Object.assign(box.style,{position:'relative',width:b.width+'px',height:b.height+'px',fontSize:fs+'px'});
+  measure.appendChild(box);
+  pages=[]; wordPage=new Array(words.length);
+  // title page first
+  pages.push({title:true,html:''});
+  let curHTML='';
+  const flush=()=>{ pages.push({html:curHTML}); curHTML=''; box.innerHTML='' };
+  const fits=()=>box.scrollHeight<=box.clientHeight+1;
+  for(const blk of data.blocks){
+    if(blk.type==='title') continue;
+    if(blk.newpage && box.innerHTML){ flush() }
+    if(blk.newpage){ curHTML+='<div class="spacer"></div>'; box.innerHTML=curHTML }
+    const tag = blk.type==='head'?'h1': blk.type==='sub'?'h2':'p';
+    const cls = ({from:'from',hymn:'hymn',attr:'attr',sig:'sig'})[blk.type]||'';
+    if(blk.type==='head' && box.innerHTML){ flush() }
+    let idx=blk.idx.slice(), first=true;
+    while(idx.length){
+      const open='<'+tag+(cls||!first?' class="'+cls+(first?'':' cont')+'"':'')+'>';
+      const close='</'+tag+'>';
+      const html=n=>open+idx.slice(0,n).map(wordHTML).join(' ')+close;
+      box.innerHTML=curHTML+html(idx.length);
+      if(fits()){ curHTML+=html(idx.length); idx.forEach(i=>wordPage[i]=pages.length); idx=[]; break }
+      // find how many words fit
+      let lo=0, hi=idx.length;
+      while(lo<hi){ const m=Math.ceil((lo+hi)/2); box.innerHTML=curHTML+html(m); if(fits()) lo=m; else hi=m-1 }
+      if(lo===0 && !curHTML){ lo=1 }
+      if(lo>0){ curHTML+=html(lo); idx.slice(0,lo).forEach(i=>wordPage[i]=pages.length); idx=idx.slice(lo); first=false }
+      flush();
+    }
+  }
+  if(curHTML) flush();
+  if(spread && pages.length%2) pages.push({html:''});
+}
+function pageEl(p,side){
+  const d=document.createElement('div'); d.className='page '+side;
+  d.style.width=pageW+'px'; d.style.height=pageH+'px'; d.style.fontSize=fontPx()+'px';
+  if(!p){ return d }
+  if(p.title){
+    const t=document.createElement('div'); t.className='title';
+    t.innerHTML=data.blocks[0].lines.map(([s,c])=>'<div class="'+c+'">'+esc(s)+'</div>').join('').replace('</div><div class="sub">Saved','</div><div class="gap"></div><div class="sub">Saved');
+    t.style.fontSize=(fontPx()*1.0)+'px'; d.appendChild(t); return d;
+  }
+  const b=boxStyle(), t=document.createElement('div'); t.className='text';
+  Object.assign(t.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});
+  t.innerHTML=p.html; d.appendChild(t); return d;
+}
+function viewOf(pageNo){ return spread? Math.floor(pageNo/2) : pageNo }
+function render(v){
+  view=v; book.innerHTML='';
+  if(spread){ book.appendChild(pageEl(pages[2*v],'left')); book.appendChild(pageEl(pages[2*v+1],'right')) }
+  else book.appendChild(pageEl(pages[v],'single'));
+  markCurrent(true);
+}
+function turnTo(v){
+  if(v===view||turning){ if(!turning) render(v); return }
+  const forward=v>view;
+  if(!forward || Math.abs(v-view)>1){ render(v); return }
+  turning=true;
+  const old=view;
+  book.innerHTML='';
+  const card=document.createElement('div'); card.className='card';
+  card.style.width=pageW+'px'; card.style.height=pageH+'px';
+  const front=document.createElement('div'); front.className='face front';
+  const back=document.createElement('div'); back.className='face back';
+  if(spread){
+    book.appendChild(pageEl(pages[2*old],'left')); book.appendChild(pageEl(pages[2*v+1],'right'));
+    front.appendChild(pageEl(pages[2*old+1],'right')); back.appendChild(pageEl(pages[2*v],'left'));
+    card.style.left=pageW+'px'; card.style.transformOrigin='0 50%';
+  }else{
+    book.appendChild(pageEl(pages[v],'single'));
+    front.appendChild(pageEl(pages[old],'single')); back.appendChild(pageEl(null,'single'));
+    card.style.left='0px'; card.style.transformOrigin='0 50%';
+  }
+  const shade=document.createElement('div'); shade.className='shade'; front.appendChild(shade);
+  card.appendChild(front); card.appendChild(back); book.appendChild(card);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    card.style.transform= spread?'rotateY(-180deg)':'rotateY(-110deg)';
+    shade.style.opacity=1; if(!spread) card.style.opacity=0, card.style.transition='transform .9s cubic-bezier(.45,.05,.35,1), opacity .9s ease-in';
+  }));
+  setTimeout(()=>{ turning=false; render(v) }, 920);
+}
+function relayout(){
+  sizeBook(); paginate();
+  const anchor = cur>=0? cur : ((audio.currentTime||0)>0.5? firstTimedAfter(audio.currentTime) : -1);
+  render(anchor>=0 && wordPage[anchor]!=null ? viewOf(wordPage[anchor]) : 0);
+}
+// ---------- timing ----------
+function firstTimedAfter(t){ for(const i of timed) if(words[i].s>=t) return i; return -1 }
+function findWord(t){
+  let lo=0, hi=timed.length-1, ans=-1;
+  while(lo<=hi){ const m=(lo+hi)>>1; if(words[timed[m]].s<=t){ ans=m; lo=m+1 } else hi=m-1 }
+  if(ans<0) return {i:-1,k:-1};
+  const i=timed[ans], next= ans+1<timed.length? words[timed[ans+1]].s : Infinity;
+  return { i: t < Math.min(next, words[i].e+0.6) ? i : -1, k: ans };
+}
+function markCurrent(force){
+  book.querySelectorAll('.w.hl').forEach(e=>e.classList.remove('hl'));
+  if(cur>=0){ book.querySelectorAll('.page .w[data-i="'+cur+'"]').forEach(e=>{ if(!e.closest('.card')) e.classList.add('hl') }) }
+}
+function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0') }
+let seeking=false;
+function tick(){
+  const t=audio.currentTime;
+  const {i,k}=findWord(t);
+  // page to show: page of current word, or of the last word spoken
+  let pw = i>=0? i : (k>=0? timed[k] : -1);
+  if(pw>=0 && wordPage[pw]!=null){
+    const v=viewOf(wordPage[pw]);
+    if(v!==view && !turning) turnTo(v);
+  }
+  if(i!==cur){ cur=i; if(!turning) markCurrent() }
+  if(!seeking && audio.duration){ $('prog').value=Math.round(1000*t/audio.duration); $('time').textContent=fmt(t)+' / '+fmt(audio.duration) }
+  requestAnimationFrame(tick);
+}
+// ---------- controls ----------
+let wake=null;
+async function keepAwake(on){ try{ if(on && 'wakeLock' in navigator){ wake=await navigator.wakeLock.request('screen') } else if(!on && wake){ wake.release(); wake=null } }catch(e){} }
+function setPlayIcon(){ $('play').innerHTML = audio.paused? '&#9654;' : '&#10074;&#10074;' }
+function play(){ $('start').style.display='none'; audio.play().catch(()=>{}) }
+$('startBtn').onclick=play;
+$('play').onclick=()=> audio.paused? play() : audio.pause();
+$('back').onclick=()=>{ audio.currentTime=Math.max(0,audio.currentTime-10) };
+$('fwd').onclick=()=>{ audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10) };
+$('prog').oninput=()=>{ seeking=true; if(audio.duration){ $('time').textContent=fmt(audio.duration*$('prog').value/1000)+' / '+fmt(audio.duration) } };
+$('prog').onchange=()=>{ if(audio.duration) audio.currentTime=audio.duration*$('prog').value/1000; seeking=false };
+const setScale=s=>{ scale=Math.min(1.6,Math.max(0.75,s)); try{localStorage.setItem('ra_scale',scale)}catch(e){} relayout() };
+$('smaller').onclick=()=>setScale(scale-0.1);
+$('bigger').onclick=()=>setScale(scale+0.1);
+$('full').onclick=()=>{ const d=document.documentElement; if(!document.fullscreenElement){ (d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d) } else document.exitFullscreen() };
+book.addEventListener('click',e=>{ const w=e.target.closest('.w'); if(!w) return; const i=+w.dataset.i; if(words[i].s!=null){ audio.currentTime=words[i].s; play() } });
+audio.addEventListener('play',()=>{ setPlayIcon(); keepAwake(true) });
+audio.addEventListener('pause',()=>{ setPlayIcon(); keepAwake(false); try{localStorage.setItem('ra_pos_01',audio.currentTime)}catch(e){} });
+audio.addEventListener('ended',()=>{ try{localStorage.removeItem('ra_pos_01')}catch(e){} });
+document.addEventListener('keydown',e=>{ if(e.code==='Space'){ e.preventDefault(); audio.paused?play():audio.pause() } if(e.key==='ArrowLeft') $('back').click(); if(e.key==='ArrowRight') $('fwd').click() });
+let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(relayout,150) });
+// ---------- load ----------
+fetch(DATA_URL).then(r=>r.json()).then(d=>{
+  data=d; $('chapTitle').textContent=d.title; audio.src=d.audio;
+  for(const blk of d.blocks){ if(!blk.w) continue; blk.idx=[]; for(const [t,s,e] of blk.w){ blk.idx.push(words.length); words.push({t,s,e}) } }
+  words.forEach((w,i)=>{ if(w.s!=null) timed.push(i) });
+  timed.sort((a,b)=>words[a].s-words[b].s);
+  try{ const p=parseFloat(localStorage.getItem('ra_pos_01')); if(p>0){ audio.currentTime=p; $('startBtn').firstChild.textContent='▶  Pick up where you left off' } }catch(e){}
+  (document.fonts? document.fonts.ready : Promise.resolve()).then(()=>{ relayout(); requestAnimationFrame(tick) });
+  if('mediaSession' in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:d.title,artist:'Brother Paul',album:"The Blood: Emmanuel's Veins"});
+    navigator.mediaSession.setActionHandler('play',play); navigator.mediaSession.setActionHandler('pause',()=>audio.pause()) }
+});
+})();
+</script>
+</body>
+</html>
