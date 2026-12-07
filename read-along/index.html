@@ -18,27 +18,23 @@
 html,body{margin:0;height:100%;background:var(--wood);color:var(--barText);
   font-family:"Schola","Century Schoolbook","New Century Schoolbook",Georgia,serif;overflow:hidden;
   -webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background:#2a1c12 url("wood.png")}
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;font-size:15px;
   background:linear-gradient(#1a110a,#21160e);border-bottom:1px solid #3b2a1c;z-index:5}
 header a{color:var(--gold);text-decoration:none;white-space:nowrap}
 header .t{opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:italic}
 #stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;perspective:2400px;min-height:0}
-#book{position:relative;display:flex;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
-.page{position:relative;background:var(--paper);color:var(--ink);overflow:hidden}
-.page::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .25  0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");
-  box-shadow:inset 0 0 70px rgba(140,105,50,.16)}
+#book{position:relative;display:flex}
+.page{position:relative;background:var(--paper) url("paper.png");color:var(--ink);overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.45);contain:paint}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(140,105,50,.14)}
 .page.left::before,.page.right::before{content:"";position:absolute;top:0;bottom:0;width:11%;pointer-events:none;z-index:1}
 .page.left::before{right:0;background:linear-gradient(to left,rgba(90,68,38,.30),rgba(90,68,38,0))}
 .page.right::before{left:0;background:linear-gradient(to right,rgba(90,68,38,.30),rgba(90,68,38,0))}
 .page.single::before{content:"";position:absolute;top:0;bottom:0;left:0;width:4%;z-index:1;pointer-events:none;
   background:linear-gradient(to right,rgba(90,68,38,.18),rgba(90,68,38,0))}
 .inner{position:absolute;inset:0}
-.text{position:absolute;overflow:hidden}
+.text{position:absolute;overflow:hidden;will-change:transform;z-index:2}
 .text p{margin:0 0 .45em 0;text-indent:1.3em;line-height:1.62;text-align:left;hyphens:none}
 .text p.cont{text-indent:0}
 .text h1{font-weight:700;text-align:center;font-size:1.15em;line-height:1.3;margin:.2em 0 1em;letter-spacing:.01em}
@@ -53,7 +49,7 @@ header .t{opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 .title .sub{font-style:italic;font-size:1.1em}
 .title .name{font-weight:700;font-size:1.3em;margin-top:1.6em}
 .title .gap{height:1.1em}
-.w{border-radius:.18em;padding:0 .06em;margin:0 -.06em;transition:background-color .08s;cursor:pointer}
+.w{border-radius:.18em;padding:0 .06em;margin:0 -.06em;cursor:pointer}
 .w.hl{background:var(--hl);box-shadow:0 0 0 .08em var(--hl)}
 /* page turn */
 .card{position:absolute;top:0;transform-style:preserve-3d;z-index:4;transition:transform .9s cubic-bezier(.45,.05,.35,1)}
@@ -90,7 +86,7 @@ body.short #play{width:40px;height:40px!important}
   </header>
   <div id="stage">
     <div id="book"></div>
-    <div id="start"><button id="startBtn">&#9654;&nbsp; Read along with Brother Paul<small>Tap any word to jump there</small></button></div>
+    <div id="start"><button id="startBtn">&#9654;&nbsp; Read along with Brother Paul<small>Tap any word to jump there &middot; v3</small></button></div>
   </div>
   <div id="bar">
     <button id="play" aria-label="Play or pause">&#9654;</button>
@@ -236,9 +232,15 @@ function findWord(t){
   const i=timed[ans], next= ans+1<timed.length? words[timed[ans+1]].s : Infinity;
   return { i: t < Math.min(next, words[i].e+0.6) ? i : -1, k: ans };
 }
+let spanMap=new Map(), lit=null;
+function indexSpans(){ spanMap=new Map(); book.querySelectorAll('.w').forEach(e=>{ if(!e.closest('.card')) spanMap.set(+e.dataset.i,e) }); lit=null }
 function markCurrent(force){
-  book.querySelectorAll('.w.hl').forEach(e=>e.classList.remove('hl'));
-  if(cur>=0){ book.querySelectorAll('.page .w[data-i="'+cur+'"]').forEach(e=>{ if(!e.closest('.card')) e.classList.add('hl') }) }
+  if(force) indexSpans();
+  const el = cur>=0? spanMap.get(cur) : null;
+  if(el===lit && !force) return;
+  if(lit) lit.classList.remove('hl');
+  if(el) el.classList.add('hl');
+  lit=el;
 }
 function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0') }
 let seeking=false;
