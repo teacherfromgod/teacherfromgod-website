@@ -135,9 +135,10 @@ nav a:hover,nav a:focus-visible{background:var(--alt);outline:none}
 @font-face{font-family:"Schola";src:url("fonts/schola-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Schola";src:url("fonts/schola-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Schola";src:url("fonts/schola-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
-.preview{display:block;position:relative;margin:18px 0 14px;padding:16px;border-radius:18px;background:#2a1c12;text-decoration:none;
+.preview{color-scheme:only light;display:block;position:relative;margin:18px 0 14px;padding:16px;border-radius:18px;background:#2a1c12;text-decoration:none;
   box-shadow:0 14px 30px rgba(30,20,10,.28);overflow:hidden}
 .preview .pv-book{display:flex;justify-content:center;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.preview .pv-page *{color:#0c0805}
 .preview .pv-page{width:50%;max-width:230px;aspect-ratio:.8;background:#fbf5e2;color:#0c0805;font-family:"Schola","Century Schoolbook",Georgia,serif;
   padding:9% 8%;font-size:clamp(8px,1.9vw,11.5px);line-height:1.55;overflow:hidden;position:relative}
 .preview .pv-page.l{box-shadow:inset -18px 0 22px -14px rgba(90,68,38,.45)}
@@ -166,7 +167,7 @@ nav a:hover,nav a:focus-visible{background:var(--alt);outline:none}
       <p class="sub">Saved, Sanctified, and Filled with the Holy Ghost</p>
       <p>A book drawn from Brother Paul's own sermons: what it means to be saved, kept, made holy, and baptized in the Holy Ghost. Right now it's a reader's copy, shared with family and friends for their honest thoughts before it's finished.</p>
       <p>Listen in Brother Paul's voice and read along. Each word lights up as it's spoken, and the pages turn on their own.</p>
-      <a class="preview" href="/read-along/?v=4" data-link="read" aria-label="Open the read-along reader's copy">
+      <a class="preview" href="/read-along/?v=5" data-link="read" aria-label="Open the read-along reader's copy">
         <div class="pv-book" aria-hidden="true">
           <div class="pv-page l"><div class="pv-t"><b>THE BLOOD:<br>EMMANUEL'S VEINS</b><i>Saved, Sanctified, and Filled with the Holy Ghost</i><span class="nm">Paul Lunt</span><i style="margin-top:.2em">(Brother Paul)</i></div></div>
           <div class="pv-page r"><h4>TO YOU, HOLDING THIS COPY</h4><p>Now listen. This is not a finished book. Not yet. What you've got in your hands is a <mark>reader's</mark> copy, and the only reason you're holding one is because I value what you think. I mean that.</p><p>All my life, when God has opened something up to me out of the Word, I've done the same thing with it.</p></div>
@@ -175,7 +176,7 @@ nav a:hover,nav a:focus-visible{background:var(--alt);outline:none}
         <span class="pv-cap">Tap to read the whole book along with Brother Paul<small>Reader's copy, all chapters, available through February 28, 2027</small></span>
       </a>
       <div class="watch">
-        <a class="wbtn main" href="/read-along/?v=4" data-link="read"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z"/><path d="M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z"/></svg><span>Read Along Right Here<small>The whole book, on your phone, laptop, or tablet</small></span></a>
+        <a class="wbtn main" href="/read-along/?v=5" data-link="read"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z"/><path d="M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z"/></svg><span>Read Along Right Here<small>The whole book, on your phone, laptop, or tablet</small></span></a>
         <a class="wbtn" href="https://youtu.be/RtCp9DyPjlA" target="_blank" rel="noopener" data-link="tv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Watch on YouTube<small>The video version, good for a TV</small></span></a>
       </div>
       <p class="note">The whole reader's copy is here to read along with, chapter by chapter, through February 28, 2027. The YouTube button opens a short video sample.</p>
